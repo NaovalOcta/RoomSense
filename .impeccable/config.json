@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "gray-on-color",
+        "value": "*",
+        "files": [
+          "public/build-e2e/assets/app-BtXOyaST.css"
+        ],
+        "createdAt": "2026-12-01T02:32:18.855Z",
+        "reason": "Agent: minified Tailwind bundle joins independent utilities on line 2. In Room Sense source, bg-amber-400 is used on empty status dots or on a hover button with text-amber-950. The E2E bundle matches the regular build byte for byte."
+      }
+    ]
+  }
+}

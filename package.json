@@ -4,11 +4,17 @@
     "type": "module",
     "scripts": {
         "build": "vite build",
-        "dev": "vite"
+        "dev": "vite",
+        "test:e2e:prepare": "node cypress/runtime/cli.js prepare",
+        "test:e2e:serve": "node cypress/runtime/cli.js serve",
+        "test:e2e:open": "node cypress/runtime/cli.js open",
+        "test:e2e": "node cypress/runtime/cli.js run",
+        "test:e2e:headed": "node cypress/runtime/cli.js run --headed"
     },
     "devDependencies": {
         "@tailwindcss/vite": "^4.0.0",
         "concurrently": "^9.2.4",
+        "cypress": "^16.4.0",
         "laravel-echo": "^2.3.4",
         "laravel-vite-plugin": "^3.0.0",
         "pusher-js": "^8.5.0",
