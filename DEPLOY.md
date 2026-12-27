@@ -77,14 +77,14 @@ Isi di Project Settings > Environment Variables. Yang bertanda rahasia diisi sen
 | `BROADCAST_CONNECTION` | `pusher` |
 | `PUSHER_APP_ID`, `PUSHER_APP_KEY`, `PUSHER_APP_CLUSTER` | dari Pusher |
 | `PUSHER_APP_SECRET` (rahasia) | dari Pusher |
-| `VITE_PUSHER_APP_KEY`, `VITE_PUSHER_APP_CLUSTER` | sama dengan key dan cluster Pusher (dipakai saat build) |
 | `MAIL_MAILER`, `MAIL_HOST`, `MAIL_PORT`, `MAIL_USERNAME`, `MAIL_FROM_ADDRESS` | dari Brevo |
 | `MAIL_PASSWORD` (rahasia) | dari Brevo |
 
 `MYSQL_ATTR_SSL_CA` sudah diatur di image.
 
-Belum teruji: apakah Vercel meneruskan `VITE_*` ke build Docker. Cek setelah deploy pertama bahwa tidak ada
-error `You must pass your app key` di console browser. Jika ada, JavaScript lain di halaman juga ikut mati.
+Vercel **tidak** meneruskan environment variable ke build Docker (sudah diuji). Karena itu
+`VITE_PUSHER_APP_KEY` dan `VITE_PUSHER_APP_CLUSTER` ditulis sebagai nilai default `ARG` di `Dockerfile.vercel`.
+Jika key Pusher diganti, ubah juga di sana.
 
 ## 4. Deploy otomatis dan rollback
 
