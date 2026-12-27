@@ -9,10 +9,14 @@ APP_KEY="$(php artisan key:generate --show)" docker compose -f docker/compose.ti
 ```
 
 ```bash
-docker compose -f docker/compose.tidb.yml exec tidb mysql -uroot -P4000 -e "CREATE DATABASE IF NOT EXISTS room_sense"
+docker compose -f docker/compose.tidb.yml exec app php -r '(new PDO("mysql:host=tidb;port=4000","root",""))->exec("CREATE DATABASE IF NOT EXISTS room_sense");'
 ```
 
-Image TiDB tidak selalu menyertakan client `mysql`. Jika perintah di atas gagal, pakai client MySQL lain ke `127.0.0.1:14000`.
+```bash
+docker compose -f docker/compose.tidb.yml exec app php artisan migrate --force
+```
+
+Perintah `docker compose` di atas juga memerlukan `APP_KEY` di shell (`export APP_KEY=...`).
 Aplikasi terbuka di `http://127.0.0.1:18080`. Matikan dengan `docker compose -f docker/compose.tidb.yml down`.
 
 ## 2. Siapkan TiDB Cloud
@@ -80,7 +84,7 @@ Isi di Project Settings > Environment Variables. Yang bertanda rahasia diisi sen
 `MYSQL_ATTR_SSL_CA` sudah diatur di image.
 
 Belum teruji: apakah Vercel meneruskan `VITE_*` ke build Docker. Cek setelah deploy pertama bahwa tidak ada
-error Pusher di console browser.
+error `You must pass your app key` di console browser. Jika ada, JavaScript lain di halaman juga ikut mati.
 
 ## 4. Deploy otomatis dan rollback
 
