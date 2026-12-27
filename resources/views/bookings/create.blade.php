@@ -38,9 +38,9 @@
                 <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
                     @foreach(session('suggestions') as $suggestion)
                         <div class="bg-slate-900/50 border border-emerald-500/20 rounded-xl p-4 cursor-pointer hover:bg-slate-800 hover:border-emerald-500/50 transition-all duration-200 group"
-                             onclick="document.getElementById('room_id').value = '{{ $suggestion->id }}'; window.scrollTo({top: 0, behavior: 'smooth'});">
-                            <h4 class="font-bold text-white group-hover:text-emerald-400 transition-colors">{{ $suggestion->name }}</h4>
-                            <p class="text-xs text-slate-400 mt-1">{{ $suggestion->capacity }} seats @if($suggestion->building) • {{ $suggestion->building }}@endif</p>
+                             onclick="document.getElementById('room_id').value = '{{ $suggestion['id'] }}'; window.scrollTo({top: 0, behavior: 'smooth'});">
+                            <h4 class="font-bold text-white group-hover:text-emerald-400 transition-colors">{{ $suggestion['name'] }}</h4>
+                            <p class="text-xs text-slate-400 mt-1">{{ $suggestion['capacity'] }} seats @if($suggestion['building']) • {{ $suggestion['building'] }}@endif</p>
                             <span class="text-xs font-semibold text-emerald-500 mt-3 inline-block">Select Room &rarr;</span>
                         </div>
                     @endforeach

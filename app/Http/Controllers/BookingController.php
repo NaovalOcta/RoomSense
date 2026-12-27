@@ -180,6 +180,10 @@ class BookingController extends Controller
                 return ! $room->hasConflict($startDateTime, $endDateTime);
             })
             ->sortBy('capacity') // Closest match first
-            ->take(3);
+            ->take(3)
+            // Flashed to a JSON session, so keep plain arrays rather than models.
+            ->map->only(['id', 'name', 'capacity', 'building'])
+            ->values()
+            ->all();
     }
 }
