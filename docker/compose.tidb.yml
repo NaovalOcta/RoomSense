@@ -1,0 +1,36 @@
+# Local rehearsal of the hosted setup: the Vercel image plus a throwaway TiDB.
+# Data lives only inside the container and is lost on `down`.
+# It never connects to the development database.
+name: roomsense-tidb
+
+services:
+  tidb:
+    image: pingcap/tidb:v8.5.3
+    command: ["--store=unistore", "--path="]
+    ports:
+      - "127.0.0.1:14000:4000"
+      - "127.0.0.1:11080:10080"
+
+  app:
+    build:
+      context: ..
+      dockerfile: Dockerfile.vercel
+    depends_on: [tidb]
+    ports:
+      - "127.0.0.1:18080:80"
+    environment:
+      APP_KEY: ${APP_KEY:?set APP_KEY, e.g. from php artisan key:generate --show}
+      APP_ENV: local
+      APP_URL: http://127.0.0.1:18080
+      DB_CONNECTION: mysql
+      DB_HOST: tidb
+      DB_PORT: 4000
+      DB_DATABASE: room_sense
+      DB_USERNAME: root
+      DB_PASSWORD: ""
+      MYSQL_ATTR_SSL_CA: ""
+      SESSION_DRIVER: database
+      CACHE_STORE: database
+      QUEUE_CONNECTION: sync
+      BROADCAST_CONNECTION: "null"
+      MAIL_MAILER: log
